@@ -28,6 +28,18 @@
         <p>Elige un examen, ingresa tus datos y responde las preguntas.</p>
       </div>
 
+      <div class="tarjeta" style="margin-bottom: 16px;">
+  <div class="fila-entre" style="flex-wrap: wrap; gap: 12px;">
+    <input type="search" id="filtro-texto-examen" placeholder="Buscar por código o título..." aria-label="Buscar examen" style="flex: 1; min-width: 200px; padding: 8px 10px;" />
+    <select id="filtro-aprobacion-examen" aria-label="Filtrar por aprobación mínima" style="padding: 8px 10px;">
+      <option value="todos">Cualquier aprobación</option>
+      <option value="60">60% o más</option>
+      <option value="70">70% o más</option>
+      <option value="80">80% o más</option>
+    </select>
+  </div>
+</div>
+
       <div id="lista-examenes" class="grid-tarjetas"></div>
 
       <!-- RESULTADOS DE LOS EXÁMENES PRESENTADOS POR LOS ESTUDIANTES -->

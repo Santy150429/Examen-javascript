@@ -94,6 +94,46 @@ export function iniciarModuloResolucion(mostrarMensaje) {
     if (paso === "resultado") tituloResultado.focus();
   }
 
+  const filtroTextoInput = document.getElementById("filtro-texto-examen");
+const filtroAprobacionSelect = document.getElementById("filtro-aprobacion-examen");
+
+function pintarTarjetasExamenes(lista) {
+  catalogoDiv.innerHTML = "";
+  if (lista.length === 0) {
+    catalogoDiv.innerHTML = `<div class="tarjeta"><p>No hay exámenes que coincidan con el filtro.</p></div>`;
+    return;
+  }
+  lista.forEach((examen) => {
+    const card = document.createElement("exam-card");
+    card.datos = examen;
+    card.addEventListener("seleccionar-examen", (ev) => {
+      examenSeleccionado = ev.detail.examen;
+      examenElegidoTexto.textContent = `${examenSeleccionado.titulo} (${examenSeleccionado.tiempoMinutos} min - Mínimo ${examenSeleccionado.porcentajeAprobacion}%)`;
+      formEstudiante.reset();
+      mostrarPaso("registro");
+    });
+    catalogoDiv.appendChild(card);
+  });
+}
+
+function aplicarFiltrosCatalogo() {
+  const texto = (filtroTextoInput?.value || "").trim().toLowerCase();
+  const minAprobacion = filtroAprobacionSelect?.value || "todos";
+  const filtrados = obtenerExamenes().filter((ex) => {
+    const coincideTexto =
+      !texto ||
+      String(ex.titulo).toLowerCase().includes(texto) ||
+      String(ex.codigo).toLowerCase().includes(texto);
+    const coincideAprobacion =
+      minAprobacion === "todos" || Number(ex.porcentajeAprobacion) >= Number(minAprobacion);
+    return coincideTexto && coincideAprobacion;
+  });
+  pintarTarjetasExamenes(filtrados);
+}
+
+filtroTextoInput?.addEventListener("input", aplicarFiltrosCatalogo);
+filtroAprobacionSelect?.addEventListener("change", aplicarFiltrosCatalogo);
+
   function renderCatalogo() {
     relojExamen.detener();
     examenSeleccionado = null;

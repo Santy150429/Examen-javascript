@@ -1,9 +1,15 @@
 const CLAVES = {
   usuarios: "acme_usuarios",
+  asignaturas: "acme_asignaturas",
   examenes: "acme_examenes",
   resultados: "acme_resultados",
   sesion: "acme_sesion"
 };
+
+const asignaturasIniciales = [
+  {codigo: "PROG1", nombre: "Programacion web", docente: "Carlos Docente" },
+  {codigo: "MAT1", nombre: "Logica y Adgoritmos", docente: "Carlos Docente"},
+];
 
 const usuariosIniciales = [
   {
